@@ -10,9 +10,9 @@ O Finora reúne contas, faturas, orçamentos e metas em um painel mensal. A apli
 
 [Experimente o painel sem cadastro](https://finora-gabriela.vercel.app/). A demonstração usa dados fictícios e descarta as alterações ao recarregar a página. A versão local permite criar contas e salvar lançamentos.
 
-[![Captura do Finora em uso, da inclusão de uma compra à simulação de uma meta. Clique para abrir o MP4.](docs/Finora-Tour.gif)](docs/Finora-Tour.mp4)
+[![Captura do Finora em uso, da inclusão de uma compra à simulação de uma meta. Clique para abrir o MP4.](docs/Finora-Tour.gif)](https://finora-gabriela.vercel.app/video/)
 
-**[Assistir ao vídeo completo em MP4](docs/Finora-Tour.mp4)** · 2min25s · 1440 × 960 · Dados fictícios
+**[Assistir ao vídeo completo em MP4](https://finora-gabriela.vercel.app/video/)** · 2min25s · 1440 × 960 · Dados fictícios
 
 Na gravação, uma compra de **R$ 186,75** aparece no extrato e reduz o saldo do painel. A busca por “mercado” recupera o lançamento para edição. Em seguida, o simulador compara dois prazos para comprar um notebook de R$ 4.800,00 com R$ 1.300,00 já guardados.
 
