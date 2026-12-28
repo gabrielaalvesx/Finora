@@ -1,0 +1,201 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finora • Documentação</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f8f7;margin:0;color:#203333;font:16px/1.65 system-ui,sans-serif}
+main{margin:32px auto;width:min(1040px,97%);padding:clamp(15px,4vw,56px);border:1px solid #dde8e6;background:white;border-radius:22px}
+img,video{display:block;width:100%;border-radius:14px}video{background:#102b29;aspect-ratio:3/2}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.25;color:#103b36}h1{font-size:34px}h2{margin:40px 0 20px;border-bottom:1px solid #dfeae6;padding-bottom:12px}h3{margin:26px 0 10px}a{color:#00715c;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#105094}p:first-child{margin:0}
+li{margin-bottom:10px}code{font:14px/1.6 monospace;background:#e9f6f0;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}pre{padding:16px 20px;background:#102b29;color:#edf9ef;border-radius:12px;overflow:auto}pre code{background:none;padding:0;color:inherit}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:12px;vertical-align:top;border-bottom:1px solid #dde8e6;overflow-wrap:anywhere}th{background:#e8f6ef;color:#18564a}td:first-child{font-weight:600;width:29%}
+@media(max-width:650px){body{font-size:15px}main{width:100%;margin:0;border:none;border-radius:0}td,th{padding:8px;font-size:13px}td:first-child{width:34%}h1{font-size:27px}h2{font-size:21px}}
+</style><main><p><img src="docs/banner.svg"
+alt="Finora • Planejamento financeiro pessoal com Go, React e PostgreSQL" /></p>
+<h1 id="finora">Finora</h1><p><a href="https://finora-gabriela.vercel.app/">Experimentar o Finora online</a></p>
+<p>O Finora reúne contas, faturas, orçamentos e metas em um painel
+mensal. A aplicação mostra quanto já saiu da conta e quanto ainda está
+comprometido com pagamentos pendentes. Os dados ficam no computador ou
+em uma instância local do PostgreSQL.</p>
+<p><strong><a href="#demonstração">Demonstração</a></strong> · <a
+href="#como-executar">Como executar</a> · <a
+href="#arquitetura">Arquitetura</a> · <a href="#testes">Testes</a> · <a
+href="docs/USO.md">Guia de uso</a> · <a
+href="docs/openapi.json">API</a></p>
+<h2 id="demonstração">Demonstração</h2>
+<video controls playsinline preload="metadata" poster="docs/painel.png" src="docs/Finora-Tour.mp4" aria-label="Demonstração do Finora"></video>
+<p><strong><a href="docs/Finora-Tour.mp4">Assistir ao vídeo completo em
+MP4</a></strong> · 2min25s · 1440 × 960 · Dados fictícios</p>
+<p>Na gravação, uma compra de <strong>R$ 186,75</strong> aparece no
+extrato e reduz o saldo do painel. A busca por “mercado” recupera o
+lançamento para edição. Em seguida, o simulador compara dois prazos para
+comprar um notebook de R$ 4.800,00 com R$ 1.300,00 já guardados.</p>
+<p><a href="docs/painel.png">Ver painel em tela cheia</a> · <a
+href="docs/escuro.png">Tema escuro</a> · <a
+href="docs/celular.png">Versão para celular</a></p>
+<h2 id="como-executar">Como executar</h2>
+<h3 id="windows-x64">Windows x64</h3>
+<p>Se você baixou o código do GitHub, compile primeiro com Go 1.25 e Node.js 24 usando <code>.\iniciar.ps1 -Recompilar</code>. Na pasta que contém o executável, abra o PowerShell
+e rode o comando abaixo.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\Finora<span class="op">.</span><span class="fu">exe</span></span></code></pre></div>
+<p>Acesse <a href="http://127.0.0.1:8787">127.0.0.1:8787</a> e escolha
+<strong>Experimentar sem cadastro</strong> para explorar 24 meses de
+dados fictícios. Recarregar a página encerra a demonstração. Para
+guardar seus próprios lançamentos, crie uma conta local e salve o código
+de recuperação.</p>
+<p>Mantenha o terminal aberto durante o uso. Pressione
+<code>Ctrl+C</code> para encerrar. O executável distribuído no ZIP
+inclui a interface e dispensa a instalação de Go, Node.js e Docker.</p>
+<h3 id="a-partir-do-código-fonte">A partir do código-fonte</h3>
+<p>Com <strong>Go 1.25</strong> e <strong>Node.js 24</strong>
+instalados, execute na raiz do projeto.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci <span class="at">--ignore-scripts</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../backend</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> run ./cmd/server</span></code></pre></div>
+<p>O Vite gera a interface antes da compilação do servidor Go. No
+Windows, o comando <code>.\iniciar.ps1 -Recompilar</code> automatiza
+essas etapas.</p>
+<h3 id="com-postgresql">Com PostgreSQL</h3>
+<p>Feche a instância anterior, inicie o Docker Desktop e execute na raiz
+do projeto.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\iniciar<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Docker</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>docker compose <span class="fu">ps</span></span></code></pre></div>
+<p>O script prepara o arquivo local de configuração e inicia a aplicação
+com PostgreSQL 17. Para encerrar e manter o volume, use
+<code>docker compose down</code>. Os dois modos de armazenamento são
+independentes. Veja como <a href="docs/TECNICO.md">migrar e restaurar
+dados</a>.</p>
+<h2 id="funcionalidades">Funcionalidades</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Área</th>
+<th>O que você pode fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Visão geral</td>
+<td>Comparar meses, consultar despesas por categoria e projetar o saldo
+após as pendências</td>
+</tr>
+<tr class="even">
+<td>Transações e contas</td>
+<td>Registrar entradas e saídas, filtrar o extrato e conferir o saldo de
+cada conta</td>
+</tr>
+<tr class="odd">
+<td>Cartões</td>
+<td>Simular o fechamento da fatura, dividir compras em parcelas e
+registrar pagamentos</td>
+</tr>
+<tr class="even">
+<td>Calendário e recorrências</td>
+<td>Consultar vencimentos e editar uma ocorrência sem alterar as
+demais</td>
+</tr>
+<tr class="odd">
+<td>Orçamentos e metas</td>
+<td>Definir limites por categoria, acompanhar o progresso e comparar
+prazos</td>
+</tr>
+<tr class="even">
+<td>Relatórios</td>
+<td>Importar CSV ou OFX e exportar a seleção em PDF, XLSX ou CSV</td>
+</tr>
+<tr class="odd">
+<td>Perfil</td>
+<td>Alterar nome e foto, alternar o tema e fazer backup dos dados em
+JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arquitetura">Arquitetura</h2>
+<p>A interface em <strong>React e TypeScript</strong> calcula os
+indicadores e apresenta os gráficos. A API em <strong>Go e Gin</strong>
+autentica o usuário, verifica as referências entre os registros e
+controla qual versão do planejamento pode ser salva.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Camada</th>
+<th>Implementação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="frontend/src">Interface</a></td>
+<td>React, TypeScript, Tailwind CSS, Radix UI e Recharts</td>
+</tr>
+<tr class="even">
+<td><a href="frontend/src/lib/finance.ts">Regras financeiras</a></td>
+<td>Saldos, faturas, séries mensais e simulação de metas</td>
+</tr>
+<tr class="odd">
+<td><a href="backend/internal/domain">Domínio</a></td>
+<td>Validação de datas, valores e vínculos entre contas, cartões e
+lançamentos</td>
+</tr>
+<tr class="even">
+<td><a href="backend/internal/handler">API HTTP</a></td>
+<td>Gin, sessões, autenticação e controle de revisão</td>
+</tr>
+<tr class="odd">
+<td><a href="backend/internal/repository">Persistência</a></td>
+<td>Arquivos JSON por usuário ou PostgreSQL com pgx e consultas geradas
+pelo sqlc</td>
+</tr>
+</tbody>
+</table>
+<h3 id="decisões-de-implementação">Decisões de implementação</h3>
+<ul>
+<li><strong>Valores em centavos.</strong> Uma compra de R$ 100,00 em
+três parcelas gera R$ 33,34, R$ 33,33 e R$ 33,33. O total permanece
+exato.</li>
+<li><strong>Saldo e orçamento.</strong> Uma conta pendente já consome o
+orçamento da categoria. Ela só altera o saldo realizado quando o
+pagamento é confirmado.</li>
+<li><strong>Edições simultâneas.</strong> Se duas abas editarem a mesma
+versão, a segunda gravação recebe HTTP 409. O usuário pode recarregar os
+dados antes de reaplicar a mudança.</li>
+<li><strong>Sessão de demonstração.</strong> A interface mantém os
+exemplos temporariamente em memória, separados dos perfis
+cadastrados.</li>
+</ul>
+<p>Com o servidor em execução, abra o <a
+href="http://127.0.0.1:8787/api-docs/">Swagger UI local</a>. A <a
+href="docs/openapi.json">especificação OpenAPI</a> e o <a
+href="docs/TECNICO.md">guia técnico com diagrama de arquitetura</a>
+também estão no projeto.</p>
+<h2 id="testes">Testes</h2>
+<p>Após a compilação da interface, execute na raiz do projeto.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> test</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../backend</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> test ./...</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> vet ./...</span></code></pre></div>
+<p>O Vitest verifica cálculos, datas, recorrências e importações. O
+teste de integração da API cobre cadastro, isolamento entre usuários,
+persistência, conflitos de edição e recuperação de senha. Para testar o
+PostgreSQL, configure <code>TEST_DATABASE_URL</code> com um banco
+descartável.</p>
+<p>O <a href=".github/workflows/testes.yml">fluxo de integração
+contínua</a> reúne as verificações de frontend e backend e inclui um
+serviço PostgreSQL para os testes de integração.</p>
+<h2 id="dados-e-privacidade">Dados e privacidade</h2>
+<p>O Finora funciona localmente, sem conexão bancária. Confirmar uma
+fatura atualiza apenas o planejamento. Use um apelido para identificar o
+cartão e evite inserir credenciais bancárias.</p>
+<p>As senhas usam Argon2id. Os registros financeiros e backups ficam sem
+criptografia adicional do aplicativo. Proteja a pasta de dados e
+mantenha os arquivos exportados fora do repositório. Consulte o <a
+href="docs/USO.md">guia de uso</a> para entender o que cada backup
+inclui.</p>
+<h2 id="sobre-o-projeto">Sobre o projeto</h2>
+<p>Desenvolvido por <strong><a
+href="https://github.com/gabrielaalvesx">Gabriela Alves</a></strong> a
+partir do desafio <em>Desenvolvendo um sistema de planejamento
+financeiro com Golang</em>, da DIO.</p>
+<p><a href="LICENSE">Licença</a> · <a
+href="docs/TERCEIROS.md">Dependências e avisos de terceiros</a></p>
+</main></html>

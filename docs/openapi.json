@@ -1,0 +1,616 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Finora API",
+    "version": "1.0.0",
+    "description": "Uso local. Valores em centavos, despesas negativas, datas AAAA-MM-DD e meses AAAA-MM. Senha mínima de 10 caracteres. O código só é fornecido no cadastro e na recuperação. Use uma conta de teste ao experimentar as operações."
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Criar conta e obter o código de recuperação",
+        "parameters": [
+          {
+            "name": "X-Finora",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Acesso inválido"
+          },
+          "403": {
+            "description": "Origem ou cabeçalho inválido"
+          },
+          "409": {
+            "description": "Conflito de revisão ou cadastro"
+          },
+          "429": {
+            "description": "Limite por minuto excedido"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Email": {
+                    "type": "string"
+                  },
+                  "Name": {
+                    "type": "string"
+                  },
+                  "Password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "Email",
+                  "Name",
+                  "Password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Iniciar sessão de 12 horas",
+        "parameters": [
+          {
+            "name": "X-Finora",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Acesso inválido"
+          },
+          "403": {
+            "description": "Origem ou cabeçalho inválido"
+          },
+          "409": {
+            "description": "Conflito de revisão ou cadastro"
+          },
+          "429": {
+            "description": "Limite por minuto excedido"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Email": {
+                    "type": "string"
+                  },
+                  "Password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "Email",
+                  "Password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset": {
+      "post": {
+        "summary": "Trocar senha com código de uso único",
+        "parameters": [
+          {
+            "name": "X-Finora",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Acesso inválido"
+          },
+          "403": {
+            "description": "Origem ou cabeçalho inválido"
+          },
+          "409": {
+            "description": "Conflito de revisão ou cadastro"
+          },
+          "429": {
+            "description": "Limite por minuto excedido"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "Email": {
+                    "type": "string"
+                  },
+                  "Code": {
+                    "type": "string"
+                  },
+                  "Password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "Email",
+                  "Code",
+                  "Password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/book": {
+      "get": {
+        "summary": "Ler dados da sessão",
+        "parameters": [
+          {
+            "name": "X-Finora",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Acesso inválido"
+          },
+          "403": {
+            "description": "Origem ou cabeçalho inválido"
+          },
+          "409": {
+            "description": "Conflito de revisão ou cadastro"
+          },
+          "429": {
+            "description": "Limite por minuto excedido"
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Gravar documento completo com controle de revisão",
+        "parameters": [
+          {
+            "name": "X-Finora",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Acesso inválido"
+          },
+          "403": {
+            "description": "Origem ou cabeçalho inválido"
+          },
+          "409": {
+            "description": "Conflito de revisão ou cadastro"
+          },
+          "429": {
+            "description": "Limite por minuto excedido"
+          }
+        },
+        "security": [
+          {
+            "cookie": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "data": {
+                    "$ref": "#/components/schemas/Book"
+                  }
+                },
+                "required": [
+                  "email",
+                  "revision",
+                  "data"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "Encerrar sessão",
+        "parameters": [
+          {
+            "name": "X-Finora",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "401": {
+            "description": "Acesso inválido"
+          },
+          "403": {
+            "description": "Origem ou cabeçalho inválido"
+          },
+          "409": {
+            "description": "Conflito de revisão ou cadastro"
+          },
+          "429": {
+            "description": "Limite por minuto excedido"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Account": {
+        "type": "object",
+        "properties": {
+          "ID": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Balance": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "ID",
+          "Name",
+          "Balance"
+        ]
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "ID": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Account": {
+            "type": "string"
+          },
+          "Limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Close": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Due": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "ID",
+          "Name",
+          "Account",
+          "Limit",
+          "Close",
+          "Due"
+        ]
+      },
+      "Goal": {
+        "type": "object",
+        "properties": {
+          "ID": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Target": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Saved": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ID",
+          "Name",
+          "Target",
+          "Saved",
+          "Date"
+        ]
+      },
+      "Budget": {
+        "type": "object",
+        "properties": {
+          "Category": {
+            "type": "string"
+          },
+          "Month": {
+            "type": "string"
+          },
+          "Limit": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "Category",
+          "Month",
+          "Limit"
+        ]
+      },
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "ID": {
+            "type": "string"
+          },
+          "Name": {
+            "type": "string"
+          },
+          "Category": {
+            "type": "string"
+          },
+          "Date": {
+            "type": "string"
+          },
+          "Amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Account": {
+            "type": "string"
+          },
+          "Card": {
+            "type": "string"
+          },
+          "Paid": {
+            "type": "boolean"
+          },
+          "Repeat": {
+            "type": "boolean"
+          },
+          "Skip": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ID",
+          "Name",
+          "Category",
+          "Date",
+          "Amount",
+          "Account",
+          "Card",
+          "Paid",
+          "Repeat",
+          "Skip"
+        ]
+      },
+      "Book": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Photo": {
+            "type": "string"
+          },
+          "Accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Account"
+            }
+          },
+          "Cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            }
+          },
+          "Goals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Goal"
+            }
+          },
+          "Budgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Budget"
+            }
+          },
+          "Entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          }
+        },
+        "required": [
+          "Name",
+          "Photo",
+          "Accounts",
+          "Cards",
+          "Goals",
+          "Budgets",
+          "Entries"
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Book"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "revision",
+          "data",
+          "code"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      }
+    }
+  }
+}

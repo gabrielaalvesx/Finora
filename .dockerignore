@@ -1,0 +1,9 @@
+.git
+.env
+*.exe
+**/node_modules
+backend/cmd/server/web
+backups
+docs/*.png
+docs/*.mp4
+docs/*.gif

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 285" width="1200" height="285">
+<defs>
+<linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#043632"/><stop offset="1" stop-color="#007a63"/></linearGradient>
+<linearGradient id="a" x2="0" y2="1"><stop stop-color="#93f8ce" stop-opacity=".28"/><stop offset="1" stop-color="#93f8ce" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="285" fill="url(#bg)" rx="24"/>
+<g transform="translate(65 62) scale(2.1)"><rect width="40" height="40" rx="12" fill="#007f66"/><path fill="#b4ffca" d="M10 13q0-4 4-4h18l-5 7H10z"/><path fill="#fff" d="M10 19h15l-5 7h-3v5h-7z"/></g>
+<g fill="white" font-family="Arial,sans-serif"><text x="168" y="130" font-size="74" font-weight="bold" letter-spacing="-4">Finora</text><text x="68" y="191" font-size="26">Planejamento financeiro pessoal</text><text x="69" y="230" font-size="14" fill="#a3ebd3" letter-spacing="3">GO  /  REACT  /  POSTGRESQL</text></g>
+<g stroke="#afffe1" stroke-opacity=".17" stroke-dasharray="5 7"><path d="M550 75H1150M550 133H1150M550 191H1150"/></g>
+<path fill="url(#a)" d="M550 219C656 220 665 139 758 151S876 216 949 132S1055 144 1150 57V285H550Z"/>
+<path fill="none" stroke="#a7ffce" stroke-width="5" d="M550 219C656 220 665 139 758 151S876 216 949 132S1055 144 1150 57"/>
+<g fill="#a7ffce" stroke="#036755" stroke-width="3"><circle cx="758" cy="151" r="9"/><circle cx="949" cy="132" r="9"/><circle cx="1150" cy="57" r="9"/></g>
+</svg>
